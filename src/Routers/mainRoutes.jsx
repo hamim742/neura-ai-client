@@ -6,6 +6,10 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PrivateRoute from "./PrivateRoute";
 import Kitchen from "../pages/Kitchen";
+import Generate from "../pages/Generate";
+import Paintings from "../pages/Paintings";
+import PaintingDetails from "../pages/PaintingsDetails";
+import ChatWithAI from "../pages/ChatWithAI";
 
 const mainRoutes = createBrowserRouter([
   {
@@ -22,10 +26,10 @@ const mainRoutes = createBrowserRouter([
         element: <Login></Login>,
       },
       {
-        path: "kitchen",
+        path: "generate",
         element: (
           <PrivateRoute>
-            <Kitchen></Kitchen>
+            <Generate />
           </PrivateRoute>
         ),
       },
@@ -33,7 +37,26 @@ const mainRoutes = createBrowserRouter([
         path: "registration",
         element: <Register></Register>,
       },
-      {},
+      {
+        path: "paintings",
+        element: (
+          <PrivateRoute>
+            <Paintings />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/paintings/:id",
+        element: (
+          <PrivateRoute>
+            <PaintingDetails />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/chat-with-ai",
+        element: <ChatWithAI />,
+      },
     ],
   },
 ]);

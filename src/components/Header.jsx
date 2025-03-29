@@ -1,40 +1,54 @@
 import { Link, NavLink } from "react-router-dom";
 import { RiMenuAddLine } from "react-icons/ri";
 import { CgMenuMotion } from "react-icons/cg";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../providers/AuthProvider";
 
 const Header = () => {
   const { user, logOut } = useContext(AuthContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isPageLoad, setisPageLoad] = useState(false);
+    const [visible, setVisible] = useState(true);
+    const [prevScrollPos, setPrevScrollPos] = useState(0);
+
+    useEffect(() => {
+      const handleScroll = () => {
+        const currentScrollPos = window.scrollY;
+        setVisible(prevScrollPos > currentScrollPos || currentScrollPos < 10);
+        setPrevScrollPos(currentScrollPos);
+      };
+
+      window.addEventListener("scroll", handleScroll);
+      return () => window.removeEventListener("scroll", handleScroll);
+    }, [prevScrollPos]);
   const menu = [
     {
       name: "Home",
       path: "/",
       type: "public",
     },
-
     {
-      name: "kitchen",
-      path: "/kitchen",
+      name: "Paintings",
+      path: "/paintings",
+      type: "public",
+    },
+    {
+      name: "Generate-Paint",
+      path: "/generate",
       type: "public",
     },
   ];
   return (
-    <nav className="overflow-x-clip">
-      {user && (
-        <p className="text-center text-white bg-black py-2 bg-opacity-90">
-          Welcome Mr. {user?.displayName} ❤️‍🔥❤️‍🔥. Now You Can Watch All the
-          Recipies🍉🍉
-        </p>
-      )}
+    <nav
+      className={`fixed top-0 w-full transition-transform duration-300 ${
+        visible ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
+
       <div className="text-center bg-slate-400"></div>
       <div className="w-11/12 mx-auto py-5 flex justify-between items-center relative">
         <Link to="/" className="logo">
-          <span className="text-xl font-bold text-stone-700">
-            Auth 🍳 Template
-          </span>
+          <span className="text-xl font-bold text-stone-700">Neura 🎨 AI</span>
         </Link>
 
         {/* menu-lg start */}
@@ -46,6 +60,9 @@ const Header = () => {
           ))}
           {user && user?.email ? (
             <>
+              <NavLink key="" to="/chat-with-ai">
+                Chat With AI
+              </NavLink>
               <button className="cursor-pointer" onClick={logOut}>
                 Logout
               </button>
@@ -96,6 +113,9 @@ const Header = () => {
               ))}
               {user && user?.email ? (
                 <>
+                  <NavLink key="/replies" to="/replies">
+                    My Replies
+                  </NavLink>
                   <button className="cursor-pointer" onClick={logOut}>
                     Logout
                   </button>

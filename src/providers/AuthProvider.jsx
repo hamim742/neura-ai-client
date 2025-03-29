@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { createContext } from "react";
-import app from "../firebase/firebase.config";
 import {
   getAuth,
   GoogleAuthProvider,
@@ -13,6 +12,7 @@ import {
   deleteUser,
 } from "firebase/auth";
 import { useEffect } from "react";
+import { app } from "../firebase/firebase.config";
 
 export const AuthContext = createContext();
 

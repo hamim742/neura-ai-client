@@ -12,6 +12,7 @@ import Social from "../components/Social";
 import { useContext } from "react";
 import { AuthContext } from "../providers/AuthProvider";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const Register = () => {
   const goTo = useNavigate();
@@ -29,19 +30,10 @@ const Register = () => {
 
     createUser(email, pass)
       .then((res) => {
-        updateUser({ displayName: name }).then(() => {
-          axios
-            .post(
-              "https://chef-note-server.vercel.app/jwt",
-              { email },
-              { withCredentials: true }
-            )
-            .then((res) => {
-              setUser({ ...res.user, displayName: name, photoURL: image });
-              goTo(`${location.state ? location.state : "/"}`);
-              console.log(res.data);
-            });
-        });
+        updateUser({ displayName: name, photoURL: image });
+        setUser(res.user);
+        goTo("/");
+        console.log(res.user);
       })
       .catch((error) => {
         console.log(error);
